@@ -1,0 +1,36 @@
+{
+  "title": "MLOps Metrics Dashboard",
+  "schemaVersion": 16,
+  "version": 1,
+  "panels": [
+    {
+      "type": "gauge",
+      "title": "Training Accuracy",
+      "targets": [
+        {
+          "expr": "train_accuracy"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "max": 1
+        }
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "Training Duration (seconds)",
+      "targets": [
+        {
+          "expr": "train_duration_seconds"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+paths:
+  raw_data: data/raw/loan_approval_dataset.csv
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  reports_dir: reports
+  logs_dir: logs
+  schema_path: data/schema.json
+
+experiment:
+  experiment_name: "loan_approval_experiments"
+  run_name: "baseline_20250822_060441"
+
+data:
+  target: "Loan_Status"
+  test_size: 0.2
+  random_state: 42
+
+model:
+  algorithm: "logistic_regression"
+  params:
+    logistic_regression:
+      C: 1.0
+      max_iter: 1000
+      n_jobs: -1
+    random_forest:
+      n_estimators: 200
+      max_depth: null
+      random_state: 42
+
+preprocessing:
+  numeric_imputation: "median"
+  categorical_imputation: "most_frequent"
+  scale_numeric: true
